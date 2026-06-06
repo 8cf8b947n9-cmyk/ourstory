@@ -1,0 +1,244 @@
+/* 🌟 로컬 폰트 설정 (상대 경로) */
+@font-face {
+    font-family: 'OngleIP_ParkDaHyun';
+    src: url('./온글잎 박다현체.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'OngleIP_ParkDaHyun', sans-serif; /* 모든 글씨체 적용 */
+}
+
+body {
+    min-height: 100vh;
+    /* 🌟 배경 이미지 상대 경로 */
+    background: url('./사이트배경.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 로딩 화면 스타일 (연핑크색 단색 배경 & 점 애니메이션) */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFB7B2; /* 연핑크색 단색 배경 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.5s ease; /* 부드러운 페이드아웃 */
+}
+
+#loading-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.loading-dots {
+    display: flex;
+    gap: 10px;
+}
+
+.loading-dots span {
+    font-size: 5rem;
+    color: white;
+    line-height: 0;
+    animation: blink 1.4s infinite both;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.loading-dots span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes blink {
+    0% { opacity: 0.2; }
+    20% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+/* 상단 헤더 영역 */
+header {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.date-controller {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 10px 20px;
+    border-radius: 30px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.date-controller button {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #333;
+    transition: transform 0.1s;
+}
+
+.date-controller button:active {
+    transform: scale(0.95);
+}
+
+#current-date-display {
+    font-size: 1.5rem;
+    font-weight: bold;
+    min-width: 180px;
+    text-align: center;
+}
+
+/* 🌟 [요청 반영] 오늘의 일기 쓰기 버튼 스타일 (배경 하얀색으로 수정) */
+.write-btn {
+    background-color: #ffffff !important; /* 하얀색 배경 강제 적용 */
+    color: #4A90E2 !important;            /* 글씨는 포인트 파란색 */
+    border: 2px solid #4A90E2 !important; /* 테두리를 주어 하얀 배경에서도 묻히지 않게 선명화 */
+    padding: 12px 24px;
+    font-size: 1.2rem;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    transition: background 0.2s, transform 0.1s;
+}
+
+/* 마우스를 올렸을 때 약간 연한 회색으로 변하는 효과 */
+.write-btn:hover {
+    background-color: #f5f5f5 !important;
+}
+
+.write-btn:active {
+    transform: scale(0.98);
+}
+
+/* 일기 포스트잇 벽면 그리드 */
+.diary-wall {
+    width: 100%;
+    max-width: 1200px;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+    justify-content: center;
+}
+
+/* 포스트잇 스타일 (하얀 네모, 라운드 모서리) */
+.postit {
+    background-color: rgba(255, 255, 255, 0.95); /* 하얀 네모 */
+    border-radius: 15px; /* 모서리 라운드 */
+    padding: 20px;
+    min-height: 200px;
+    box-shadow: 3px 5px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    transform: rotate(calc(var(--rotation, 0deg))); /* 랜덤 회전 */
+    transition: transform 0.2s;
+}
+
+.postit:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+}
+
+.postit-content {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #333;
+    word-break: break-all;
+    white-space: pre-wrap;
+}
+
+.postit-author {
+    font-size: 1rem;
+    color: #777;
+    text-align: right;
+    margin-top: 15px;
+    border-top: 1px dashed #ddd;
+    padding-top: 8px;
+}
+
+/* 🚨 [오류 해결] 모달 팝업창 기본 스타일 및 강력한 숨김 제어 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* 뒤 배경 어둡게 */
+    display: flex;                  /* 기본적으론 중앙 정렬 배치 */
+    justify-content: center;
+    align-items: center;
+    z-index: 5000;                  /* 포스트잇보다 무조건 앞에 뜨게 처리 */
+}
+
+/* 🌟 확실하게 화면에서 숨겨주는 클래스 강제 정의 (!important) */
+.modal.hidden {
+    display: none !important;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    color: #333;
+}
+
+.modal-content input, .modal-content textarea {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.modal-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.save-btn { background-color: #4A90E2; color: white; }
+.cancel-btn { background-color: #eee; color: #333; }

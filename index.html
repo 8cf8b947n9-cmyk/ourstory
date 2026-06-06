@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>little story</title>
+    
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="loading-screen">
+        <div class="loading-dots">
+            <span>.</span><span>.</span><span>.</span>
+        </div>
+    </div>
+
+    <header>
+        <div class="date-controller">
+            <button id="prev-date-btn">◀ 이전 날</button>
+            <h2 id="current-date-display">2026년 06월 06일</h2>
+            <button id="next-date-btn">다음 날 ▶</button>
+        </div>
+        <button id="open-modal-btn" class="write-btn">✏️ 오늘의 일기 쓰기</button>
+    </header>
+
+    <main class="diary-wall" id="diary-wall">
+        </main>
+
+    <div id="diary-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>오늘의 이야기 기록하기</h3>
+            <input type="text" id="author-input" placeholder="화면에 표시할 이름" required>
+            <textarea id="content-input" placeholder="오늘 어떤 일이 있었나요? 벽에 포스트잇으로 남겨보세요." rows="6" required></textarea>
+            <div class="modal-buttons">
+                <button id="submit-diary-btn" class="save-btn">등록하기</button>
+                <button id="close-modal-btn" class="cancel-btn">취소</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
